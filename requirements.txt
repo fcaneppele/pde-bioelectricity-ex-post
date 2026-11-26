@@ -1,0 +1,8 @@
+# Tested with Python 3.15
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+openpyxl==3.1.5
+pillow==13.0.0
+# Only needed to re-run the chart-extraction scripts in data/digitization/scripts (requires the EPE PDFs):
+# pymupdf==1.28.2

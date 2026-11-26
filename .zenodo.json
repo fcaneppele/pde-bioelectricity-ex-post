@@ -1,0 +1,18 @@
+{
+  "title": "Replication data and code for: Planning on a trend that stopped: a multi-edition ex-post evaluation of Brazil's ten-year plan projections for sugarcane bioelectricity",
+  "upload_type": "dataset",
+  "description": "<p>Data and code to reproduce all statistics, tables and figures of an ex-post evaluation of nine editions of Brazil's Ten-Year Energy Expansion Plan (PDE 2023 to PDE 2034) against realised sugarcane bagasse and straw electricity supplied to the national grid in 2014-2025, with an assessment of the current plan (PDE 2035). Includes the extracted projected series with source pages and extraction methods, the realised series with verification status, a data-audit table, EPE data workbooks for PDE 2026 and PDE 2027, and Python scripts (single entry point: run_all.py).</p>",
+  "creators": [
+    {"name": "Caneppele, Fernando de Lima", "affiliation": "Faculdade de Zootecnia e Engenharia de Alimentos, Universidade de São Paulo (FZEA/USP)"},
+    {"name": "Guido, Andrea", "affiliation": "Faculdade de Ciências Agronômicas, Universidade Estadual Paulista (FCA/Unesp), Botucatu"},
+    {"name": "Fontana, Rodolfo Yuri de Almeida", "affiliation": "Escola Politécnica, Universidade de São Paulo (Poli/USP)"},
+    {"name": "Gimenes, André Luiz Veiga", "affiliation": "Escola Politécnica, Universidade de São Paulo (Poli/USP)"},
+    {"name": "Frigo, Murilo Miceno", "affiliation": "Instituto Federal de Mato Grosso do Sul (IFMS)"}
+  ],
+  "keywords": ["forecast evaluation", "energy planning", "bioelectricity", "sugarcane", "cogeneration", "Brazil", "PDE"],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0",
+  "related_identifiers": []
+}

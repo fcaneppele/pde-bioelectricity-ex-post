@@ -1,0 +1,248 @@
+reproduce_metrics.py v3 -- multi-edition ex-post evaluation of PDE bioelectricity projections
+Inputs: data/pde_vintages.csv, data/realised_series_2014_2025.csv ; TWh = GWmed x 8.76
+
+==============================================================================
+1. MAGNITUDE AND BIAS BY EDITION  (pairs with h >= 0 and target year <= 2025)
+==============================================================================
+Edition     pub      years   n   MAPD%   bias%   MAPE%   R<P    cumP    cumR  short%
+PDE 2023   2014  2014-2023  10    13.9    -7.3    17.5  6/10   231.4   208.2   -10.0
+PDE 2024   2015  2015-2024  10    18.7   -18.1    26.4  8/10   263.5   210.3   -20.2
+PDE 2026   2017  2017-2025   9    30.6   -30.6    47.3  9/9    276.8   189.1   -31.7
+PDE 2027   2018  2018-2025   8    22.4   -22.4    32.4  8/8    220.6   167.8   -23.9
+PDE 2029   2019  2020-2025   6    23.9   -23.9    33.4  6/6    164.4   123.8   -24.7
+PDE 2030   2021  2021-2025   5    23.2   -23.2    30.8  5/5    132.3   101.2   -23.5
+PDE 2031   2022  2022-2025   4    20.4   -20.4    26.0  4/4    101.9    81.0   -20.5
+PDE 2032   2022  2022-2025   4    16.1   -16.1    19.5  4/4     96.8    81.0   -16.3
+PDE 2034   2024  2024-2025   2    12.7   -12.7    14.7  2/2     47.7    41.6   -12.7
+
+ALL PAIRS: n = 58 from 9 editions; R < P in 52 of 58
+  pooled MAPD = 20.9 %, pooled bias = -19.6 %, median deviation = -21.1 %
+  (pairs share realised years across editions: NOT independent observations)
+
+==============================================================================
+2. ERROR BY LEAD TIME h = target year - publication year
+==============================================================================
+  h   n editions   bias%  median%   MAPD%    min%    max%
+  0   8        8    -8.0    -12.3    12.1   -22.0    14.0
+  1   9        9    -9.5    -11.3    12.2   -26.9    11.6
+  2   8        8   -13.0    -16.9    14.6   -21.4     6.6
+  3   8        8   -20.4    -23.9    20.6   -30.3     0.9
+  4   6        6   -23.9    -27.4    23.9   -35.9    -3.4
+  5   5        5   -24.9    -28.6    24.9   -43.5    -5.3
+  6   5        5   -29.0    -32.8    29.0   -37.4   -10.1
+  7   4        4   -34.9    -38.3    34.9   -38.6   -24.4
+  8   3        3   -36.1    -34.2    36.1   -41.7   -32.5
+  9   2        2   -31.6    -31.6    31.6   -34.2   -29.0
+
+  DESCRIPTIVE OLS |deviation| vs h (all 58 pairs): slope = 3.04 pp per year of lead, R^2 = 0.46  (no standard error reported: pairs are not independent)
+  DESCRIPTIVE OLS signed deviation vs h:            slope = -3.53 pp per year of lead, R^2 = 0.45
+  Leave-one-edition-out slope range:     2.75 to 3.65 pp/yr (9 fits)
+  Leave-one-target-year-out slope range: 2.82 to 3.14 pp/yr (12 fits)
+  Spearman rho (h, MAPD by h) = 0.96 over 10 lead times
+  Within-edition check (does |d| grow with h inside each edition?):
+    PDE 2023   n=10  slope =   2.49 pp/yr of lead
+    PDE 2024   n=10  slope =   4.44 pp/yr of lead
+    PDE 2026   n= 9  slope =   3.66 pp/yr of lead
+    PDE 2027   n= 8  slope =   5.37 pp/yr of lead
+    PDE 2029   n= 6  slope =   4.86 pp/yr of lead
+    PDE 2030   n= 5  slope =   2.69 pp/yr of lead
+    PDE 2031   n= 4  slope =   1.49 pp/yr of lead
+    PDE 2032   n= 4  slope =   2.80 pp/yr of lead
+
+  NO-CHANGE BENCHMARK: forecast every target year with the last realised value known at
+  publication, R(pub - 1). Same pairs; editions whose R(pub - 1) is in the series (pub >= 2015).
+    pairs = 48 from 8 editions
+    plan:      MAPD = 22.3 %, bias = -22.2 %
+    no-change: MAPD = 6.5 %, bias = 0.1 %
+    no-change closer to outcome in 42 of 48 pairs
+    h=0: n= 7  MAPD plan  11.8 %  no-change   5.5 %
+    h=1: n= 8  MAPD plan  12.2 %  no-change   6.5 %
+    h=2: n= 7  MAPD plan  15.8 %  no-change   6.7 %
+    h=3: n= 7  MAPD plan  23.4 %  no-change   6.8 %
+    h=4: n= 5  MAPD plan  28.0 %  no-change   9.7 %
+    h=5: n= 4  MAPD plan  29.9 %  no-change   8.7 %
+    h=6: n= 4  MAPD plan  33.7 %  no-change   3.2 %
+    h=7: n= 3  MAPD plan  38.4 %  no-change   2.6 %
+    h=8: n= 2  MAPD plan  37.1 %  no-change   6.8 %
+    h=9: n= 1  MAPD plan  34.2 %  no-change  11.2 %
+
+==============================================================================
+3. LEARNING ACROSS EDITIONS: LEVEL (jump-off) AND GROWTH RATE
+==============================================================================
+  jump-off = first chart year of each edition (base/estimated year), compared with realised
+Edition                 pub    y0   P(y0)   R(y0)   jump%    yN   P(yN) planCAGR% realCAGR%
+PDE 2023               2014  2014    1.91    2.18   -12.3  2023    3.37      6.51      1.06
+PDE 2024               2015  2015    2.28    2.33    -2.4  2024    3.68      5.48      0.42
+PDE 2026               2017  2016    2.84    2.42    17.2  2026    4.09      3.74     -0.42
+PDE 2027               2018  2017    2.44    2.43     0.1  2027    4.14      5.46     -0.54
+PDE 2029               2019  2020    2.73    2.58     5.8  2029    4.45      5.56     -2.02
+PDE 2030               2021  2021    2.71    2.31    17.3  2030    4.15      4.88      0.26
+PDE 2031               2022  2021    2.63    2.31    13.9  2031    4.09      4.54      0.26
+PDE 2032               2022  2022    2.47    2.10    17.5  2032    4.10      5.21      3.52
+PDE 2034               2024  2024    2.70    2.42    11.5  2034    3.88      3.69     -3.81
+PDE 2035               2026  2025    2.40    2.33     3.1  2035    3.44      3.66       nan
+PDE 2035 NT009 low     2025  2026    2.88     nan     nan  2035    3.80      3.13       nan
+PDE 2035 NT009 medium  2025  2026    2.88     nan     nan  2035    3.98      3.66       nan
+PDE 2035 NT009 high    2025  2026    2.88     nan     nan  2035    4.22      4.34       nan
+PDE 2036               2026  2026    2.84     nan     nan  2036    3.96      3.37       nan
+
+  EXPLORATORY OLS plan CAGR vs publication year (evaluated editions, n=9): slope = -0.161 pp per year, R^2 = 0.36
+  Mean plan CAGR, evaluated editions: 5.01 %/yr; range 3.69 to 6.51
+  Realised CAGR 2014-2025: 0.61 %/yr; 2017-2025: -0.54 %/yr
+
+  Level revision for a fixed target year (GWmed):
+    target 2020: 2023=2.87; 2024=3.13; 2026=3.46; 2027=2.86; 2029=2.73; realised = 2.58
+    target 2023: 2023=3.37; 2024=3.55; 2026=3.83; 2027=3.41; 2029=3.19; 2030=3.03; 2031=2.82; 2032=2.70; realised = 2.39
+    target 2025: 2026=3.99; 2027=3.80; 2029=3.58; 2030=3.32; 2031=3.14; 2032=3.02; 2034=2.75; 2035=2.40; realised = 2.33
+
+  Growth over the SAME window (first chart year to min(last chart year, 2025)), %/yr:
+    PDE 2023   2014-2023: plan  6.51  realised  1.06  gap  5.46 pp
+    PDE 2024   2015-2024: plan  5.48  realised  0.42  gap  5.06 pp
+    PDE 2026   2016-2025: plan  3.87  realised -0.42  gap  4.30 pp
+    PDE 2027   2017-2025: plan  5.71  realised -0.54  gap  6.24 pp
+    PDE 2029   2020-2025: plan  5.58  realised -2.02  gap  7.60 pp
+    PDE 2030   2021-2025: plan  5.23  realised  0.26  gap  4.97 pp
+    PDE 2031   2021-2025: plan  4.60  realised  0.26  gap  4.35 pp
+    PDE 2032   2022-2025: plan  6.99  realised  3.52  gap  3.47 pp
+    PDE 2034   2024-2025: plan  1.70  realised -3.81  gap  5.52 pp
+    mean over 9 editions: plan 5.08, realised -0.14 %/yr; plan > realised in 9 of 9
+
+  DECOMPOSITION of each log error e = ln(R_t/P_t) = level + growth, where
+    level  = ln(R_y0/P_y0)  (jump-off error, y0 = first chart year)
+    growth = ln(R_t/R_y0) - ln(P_t/P_y0)  (realised minus projected growth since y0)
+    h   n   mean e    level   growth  growth share
+    0   8   -0.090   -0.070   -0.019           22%
+    1   9   -0.106   -0.069   -0.037           35%
+    2   8   -0.144   -0.064   -0.080           56%
+    3   8   -0.234   -0.064   -0.170           73%
+    4   6   -0.284   -0.037   -0.247           87%
+    5   5   -0.302   -0.012   -0.289           96%
+    6   5   -0.351   -0.012   -0.338           97%
+    7   4   -0.433   -0.001   -0.432          100%
+    8   3   -0.450   -0.001   -0.449          100%
+    9   2   -0.380    0.078   -0.458          120%
+    h 0-2: n=25  mean e -0.113 = level -0.068 + growth -0.045 (growth share 40%)
+    h 3-5: n=19  mean e -0.268 = level -0.042 + growth -0.226 (growth share 84%)
+    h 6-9: n=14  mean e -0.400 = level 0.006 + growth -0.406 (growth share 102%)
+
+  Deviation at a COMMON lead, by edition (does the error shrink in later editions?), %:
+    h=0: 2023 14.0; 2024 2.4; 2026 -14.3; 2027 -4.1; 2030 -14.8; 2031 -22.0; 2032 -14.9; 2034 -10.3
+          descriptive slope of deviation on publication year: -2.49 pp per year
+    h=1: 2023 11.6; 2024 0.5; 2026 -18.1; 2027 -5.2; 2029 -5.5; 2030 -26.9; 2031 -15.2; 2032 -11.3; 2034 -15.2
+          descriptive slope of deviation on publication year: -2.35 pp per year
+    h=2: 2023 6.6; 2024 -5.4; 2026 -21.4; 2027 -9.7; 2029 -19.3; 2030 -20.9; 2031 -18.6; 2032 -15.3
+          descriptive slope of deviation on publication year: -2.34 pp per year
+    h=3: 2023 0.9; 2024 -11.5; 2026 -25.5; 2027 -24.0; 2029 -30.3; 2030 -23.8; 2031 -25.9; 2032 -22.9
+          descriptive slope of deviation on publication year: -2.41 pp per year
+
+==============================================================================
+4. EMPIRICAL UNCERTAINTY BAND FOR PDE 2035 (illustrative, Kaack et al. 2017 spirit)
+==============================================================================
+  (a) TOTAL-ERROR BAND: band(h) = P2035(h) x exp(quantile of past log errors ln(R/P) at the same lead h)
+  quantiles: 10th-90th percentile, linear interpolation (p10/p90) and nearest-rank (p90nr); min-max;
+  requires n(h) >= 3; for h with n < 3 the errors of the LAST lead with n >= 3 are used (flag 'carried').
+  NOTE: the comparison 'plan above band' is equivalent to 'past errors at this lead were negative in more
+  than the stated share of cases'; it does not test the level of PDE 2035 itself (see (b)).
+  year  h   n  used   P2035    p10    med    p90  p90nr    min    max  neg/n  (GWmed)
+  2026  0   8   8      2.47   2.05   2.16   2.61   2.81   1.92   2.81   6/8   
+  2027  1   9   9      2.53   2.03   2.25   2.60   2.83   1.85   2.83   7/9   
+  2028  2   8   8      2.67   2.11   2.22   2.61   2.84   2.10   2.84   7/8   
+  2029  3   8   8      2.76   2.01   2.10   2.54   2.78   1.92   2.78   7/8   
+  2030  4   6   6      2.87   1.86   2.08   2.61   2.77   1.84   2.77   6/6   
+  2031  5   5   5      2.98   1.83   2.13   2.67   2.82   1.68   2.82   5/5   
+  2032  6   5   5      3.09   1.96   2.08   2.52   2.78   1.93   2.78   5/5   
+  2033  7   4   4      3.20   1.96   1.97   2.28   2.42   1.96   2.42   4/4   
+  2034  8   3   3      3.31   1.98   2.18   2.22   2.23   1.93   2.23   3/3   
+  2035  9   2   3@8    3.44   2.06   2.27   2.31   2.32   2.01   2.32   3/3   carried
+  PDE 2035 above p90 (linear)       : from 2028 (h=2) onward
+  PDE 2035 above p90 (nearest rank) : from 2030 (h=4) onward
+  PDE 2035 above maximum            : from 2030 (h=4) onward
+
+  (b) GROWTH-ONLY BAND: past growth errors g = ln(R_t/R_y0) - ln(P_t/P_y0) by k = t - y0 (years since
+  the edition's first chart year), all evaluated editions, t <= 2025. Applied to PDE 2035 re-based on
+  realised 2025: band(t) = R_2025 x (P_t / P_2025) x exp(quantile of g at k = t - 2025). n(k) >= 3, else
+  the last k with n >= 3 is used.
+  year  k   n   P2035 rebased    p10    med    p90    min    max  neg/n
+  2026  1   9    2.47    2.39   2.05   2.30   2.42   2.05   2.49   7/9   
+  2027  2   8    2.53    2.46   2.12   2.32   2.40   1.81   2.45   8/8   
+  2028  3   8    2.67    2.59   2.18   2.33   2.39   2.05   2.40   8/8   
+  2029  4   7    2.76    2.67   2.03   2.23   2.29   2.02   2.34   7/7   
+  2030  5   5    2.87    2.78   1.86   2.09   2.28   1.82   2.31   5/5   
+  2031  6   4    2.98    2.89   1.93   2.01   2.20   1.91   2.28   4/4   
+  2032  7   4    3.09    3.00   1.85   2.00   2.14   1.80   2.20   4/4   
+  2033  8   4    3.20    3.10   1.82   1.97   2.19   1.79   2.25   4/4   
+  2034  9   3    3.31    3.21   2.01   2.06   2.17   2.00   2.19   3/3   
+  2035 10   0    3.44    3.34   2.09   2.14   2.25   2.08   2.28   3/3   carried
+  re-based PDE 2035 above growth-only p90     : from 2027 onward
+  re-based PDE 2035 above growth-only maximum : from 2027 onward
+
+  (c) RETROSPECTIVE COVERAGE CHECK (leave one edition out): for each evaluated pair, a p10-p90 band is
+  built from the OTHER editions' log errors at the same lead (n >= 3) and we count whether the realised
+  value fell inside. Nominal coverage of a p10-p90 band = 80%.
+    pairs checked = 53; inside = 33 (62%); below p10 = 10; above p90 = 10
+
+  Realised 2025 = 2.33 GWmed. PDE 2035 value for 2035 = 3.44 GWmed -> required CAGR 2025-2035 = 3.98 %/yr
+  PDE 2035 NT009 low     2035 = 3.80 GWmed -> required CAGR 2025-2035 = 5.02 %/yr; vs approved PDE 2035: +10.4 %
+  PDE 2035 NT009 medium  2035 = 3.98 GWmed -> required CAGR 2025-2035 = 5.50 %/yr; vs approved PDE 2035: +15.7 %
+  PDE 2035 NT009 high    2035 = 4.22 GWmed -> required CAGR 2025-2035 = 6.12 %/yr; vs approved PDE 2035: +22.6 %
+  PDE 2036               2035 = 3.82 GWmed -> required CAGR 2025-2035 = 5.08 %/yr; vs approved PDE 2035: +11.1 %
+
+==============================================================================
+5. SENSITIVITY OF HEADLINE NUMBERS TO REALISED-SERIES CHOICES
+==============================================================================
+variant                              n  pooled MAPD%  pooled bias%     R<P
+base (UNICA long series)            58         20.89        -19.65   52/58
+CCEE values 2016-2018               58         20.89        -19.61   52/58
+EPE values 2014-2015                58         21.09        -19.45   52/58
+  realised CAGR 2014-2025 (base): 0.61 %/yr
+  realised CAGR 2014-2025 (epe_2014_2015): 0.95 %/yr
+
+  DATING SENSITIVITY
+  h >= 1 only (drop pairs in the publication year): n = 50, R<P 46/50, MAPD 22.3 %, bias -21.5 %, slope 3.21 pp/yr
+  all publication years + 1: n = 50, R<P 46/50, MAPD 22.3 %, bias -21.5 %, slope 3.21 pp/yr
+
+  EXTRACTION TOLERANCE: pairs whose |P - R| is within the stated chart tolerance (sign unresolved):
+    PDE 2023 2017: P 2.410 vs R 2.432 GWmed, tolerance +/-0.05
+    1 pair(s); R<P count would range from 52 to 53 of 58
+
+  PDE 2027, annual values (EPE workbook) (2018-2025, n=8): MAPD = 22.35 %, bias = -22.35 %, cumulative shortfall = 52.8 TWh
+  (legacy v2 with linear interpolation between anchors: MAPD 22.84 %, shortfall 53.7 TWh)
+
+==============================================================================
+6. ADDITIONAL CHECKS (Etapa 7, cycle 2)
+==============================================================================
+  (a) proxy-dated editions (PDE 2027, PDE 2029, PDE 2034) shifted +1 year: n = 56, R<P 50/56, MAPD 21.4 %, bias -20.1 %
+  (b) editions with R(pub-1) in 2014-2025 series: pairs 48; MAPD plan 22.3 % vs no-change 6.5 %; MAE plan 6.44 TWh vs no-change 1.35 TWh; no-change closer in absolute TWh in 45/48
+  (b) all editions, adding 2013 (15,983 GWh): pairs 58; MAPD plan 20.9 % vs no-change 10.6 %; MAE plan 5.94 TWh vs no-change 1.95 TWh; no-change closer in absolute TWh in 48/58
+  (c) absolute deviation at a common lead vs publication year (descriptive OLS):
+      h=0: n=8, slope of |d| = +0.72 pp per publication year
+      h=1: n=9, slope of |d| = +1.03 pp per publication year
+      h=2: n=8, slope of |d| = +1.43 pp per publication year
+      h=3: n=8, slope of |d| = +2.29 pp per publication year
+      balanced panel (7 editions observed at every h = 0..3): MAPD by h = h0 12.4 %, h1 12.7 %, h2 14.0 %, h3 19.2 %
+  (d) PDE 2035 growth required from realised 2025 vs largest realised CAGR over any window of equal length
+      within 2014-2025 (L = years):
+      L= 1: required  5.93 %/yr; max realised 14.00 %/yr (2022-2023)  -> within
+      L= 2: required  4.29 %/yr; max realised  7.39 %/yr (2022-2024)  -> within
+      L= 3: required  4.61 %/yr; max realised  3.74 %/yr (2014-2017)  -> exceeds
+      L= 4: required  4.29 %/yr; max realised  3.13 %/yr (2014-2018)  -> exceeds
+      L= 5: required  4.23 %/yr; max realised  3.27 %/yr (2014-2019)  -> exceeds
+      L= 6: required  4.17 %/yr; max realised  2.86 %/yr (2014-2020)  -> exceeds
+      L= 7: required  4.11 %/yr; max realised  0.82 %/yr (2014-2021)  -> exceeds
+      L= 8: required  4.04 %/yr; max realised  0.33 %/yr (2015-2023)  -> exceeds
+      L= 9: required  3.98 %/yr; max realised  1.06 %/yr (2014-2023)  -> exceeds
+      L=10: required  3.98 %/yr; max realised  1.07 %/yr (2014-2024)  -> exceeds
+      required growth exceeds every realised window of equal length from L = 3
+      approved PDE 2035 CAGR over 2026-2035: 3.77 %/yr; NT 009 medium over 2026-2035: 3.66 %/yr
+  (e) 2035 band using the 2 observed h=9 errors: 2.26-2.45 GWmed
+      h=0 p90 of proportional error R/P-1 (base): +5.8 %
+      h=0 p90 of proportional error R/P-1 (epe_2014_2015): +9.8 %
+  (f) DECOMPOSITION ln(R/P) = ln(cane_R/cane_P) + ln(intensity_R/intensity_P); crop year YYYY/YY+1 mapped
+      to calendar year YYYY (approximation). Intensity = grid export per tonne of cane (kWh/t).
+      PDE 2026 2023: cane plan 775.8 vs CONAB 713.2 Mt (-8.1 %); intensity plan 43.2 vs realised 29.4 kWh/t (-31.9 %); cane share of log error 18 %
+      PDE 2026 2024: cane plan 787.7 vs CONAB 677.0 Mt (-14.1 %); intensity plan 43.5 vs realised 31.3 kWh/t (-27.9 %); cane share of log error 32 %
+      PDE 2026 2025: cane plan 800.4 vs CONAB 673.2 Mt (-15.9 %); intensity plan 43.7 vs realised 30.3 kWh/t (-30.6 %); cane share of log error 32 %
+      PDE 2027 2023: cane plan 761.9 vs CONAB 713.2 Mt (-6.4 %); intensity plan 39.2 vs realised 29.4 kWh/t (-25.0 %); cane share of log error 19 %
+      PDE 2027 2024: cane plan 784.5 vs CONAB 677.0 Mt (-13.7 %); intensity plan 40.2 vs realised 31.3 kWh/t (-22.1 %); cane share of log error 37 %
+      PDE 2027 2025: cane plan 806.0 vs CONAB 673.2 Mt (-16.5 %); intensity plan 41.3 vs realised 30.3 kWh/t (-26.5 %); cane share of log error 37 %
+      cane share of the log error, range over these pairs: 18-37 %

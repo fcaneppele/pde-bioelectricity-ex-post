@@ -1,0 +1,33 @@
+Year          Realised  Projected  Dev.plan%   APE(R)%
+2017 (base)     21.305       21.3       0.02      0.02
+2018            21.583       22.7      -4.92     -5.18
+2019            22.407       24.1      -7.02     -7.56
+2020            22.604       25.4     -11.01    -12.37
+2021            20.202       26.8     -24.62    -32.66
+2022            18.397       28.2     -34.76    -53.29
+2023            20.973       29.8     -29.62    -42.09
+2024            21.218       31.4     -32.43    -47.99
+2025            20.409       33.1     -38.34    -62.18
+
+EVALUATION WINDOW 2018-2025 (n = 8)
+  Mean absolute deviation from plan (MAPD): 22.84 %
+  Mean signed deviation from plan (bias):   -22.84 %
+  Conventional MAPE (denominator = R):      32.91 %
+  Years with R < P:                          8 of 8
+  Cumulative projected / realised (TWh):     221.5 / 167.8
+  Cumulative shortfall (TWh):                53.7 (-24.2 % of cumulative plan)
+
+  EXPLORATORY OLS, deviation from plan vs. year:
+    slope = -5.08 pp/yr (SE 0.77), R^2 = 0.88, p = 0.0006
+  EXPLORATORY OLS, realised supply vs. year:
+    slope = -0.25 TWh/yr, 95% CI [-0.74, 0.24], R^2 = 0.20, p = 0.26
+  Plan slope: 1.38 TWh/yr (2017-22), 1.62 TWh/yr (2022-27)
+
+GROWTH RATES
+  Plan CAGR 2017-2027:      5.5 %/yr
+  Realised CAGR 2017-2025:  -0.5 %/yr
+  Realised 2025 = 2.33 GWmed
+  PDE 2035 low       3.8 GWmed = 33.3 TWh; required CAGR 2025-2035 = 5.0 %/yr
+  PDE 2035 reference 4.0 GWmed = 35.0 TWh; required CAGR 2025-2035 = 5.6 %/yr
+  PDE 2035 high      4.2 GWmed = 36.8 TWh; required CAGR 2025-2035 = 6.1 %/yr
+  PDE 2027 value for 2027: 36.3 TWh = 4.14 GWmed

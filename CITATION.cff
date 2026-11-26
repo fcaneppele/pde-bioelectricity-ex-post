@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite the article and this dataset."
+title: "Replication data and code for: Planning on a trend that stopped: a multi-edition ex-post evaluation of Brazil's ten-year plan projections for sugarcane bioelectricity"
+type: dataset
+version: "1.0.0"
+date-released: "2026-11-27"
+license: CC-BY-4.0
+repository-code: "https://github.com/fcaneppele/pde-bioelectricity-ex-post"
+keywords:
+  - forecast evaluation
+  - energy planning
+  - bioelectricity
+  - sugarcane
+  - cogeneration
+  - Brazil
+authors:
+  - family-names: Caneppele
+    given-names: Fernando de Lima
+    affiliation: "Faculdade de Zootecnia e Engenharia de Alimentos, Universidade de São Paulo (FZEA/USP)"
+  - family-names: Guido
+    given-names: Andrea
+    affiliation: "Faculdade de Ciências Agronômicas, Universidade Estadual Paulista (FCA/Unesp), Botucatu"
+  - family-names: Fontana
+    given-names: Rodolfo Yuri de Almeida
+    affiliation: "Escola Politécnica, Universidade de São Paulo (Poli/USP)"
+  - family-names: Gimenes
+    given-names: André Luiz Veiga
+    affiliation: "Escola Politécnica, Universidade de São Paulo (Poli/USP)"
+  - family-names: Frigo
+    given-names: Murilo Miceno
+    affiliation: "Instituto Federal de Mato Grosso do Sul (IFMS)"
+# doi: 10.5281/zenodo.XXXXXXX   <- add after the Zenodo release
