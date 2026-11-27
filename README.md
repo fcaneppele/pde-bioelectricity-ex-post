@@ -74,4 +74,8 @@ Claude (Anthropic) was used to retrieve public documents, write the extraction a
 
 ## How to cite
 
-Please cite the article and this dataset (see `CITATION.cff`). DOI: to be assigned by Zenodo on release.
+Please cite the article and this dataset (see `CITATION.cff`):
+
+> Caneppele, F.L., Guido, A., Fontana, R.Y.A., Gimenes, A.L.V., Frigo, M.M. (2026). Replication data and code for: Planning on a trend that stopped (v1.0.0) [dataset]. Zenodo. https://doi.org/10.5281/zenodo.24573361
+
+All versions: https://doi.org/10.5281/zenodo.24573360
